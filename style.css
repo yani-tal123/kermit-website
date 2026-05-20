@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: url('cursor.cur'), auto;
+}
+
+*:active {
+  cursor: url('click.cur'), auto !important;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  background: url('images/bg.webp') no-repeat center center fixed;
+  background-size: cover;
+  font-family: "Kranky", serif;
+  font-weight: 400;
+  font-style: normal;
+  color: black;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Toggled background image */
+body.pressed {
+  background: url('images/press.webp') no-repeat center center fixed;
+  background-size: cover;
+}
+
+#timer {
+  position: fixed;
+  top: 2vh;
+  left: 2vw;
+  font-size: clamp(1.5rem, 4vh, 2.5rem);
+  background: rgba(255, 255, 255, 0.4);
+  padding: 5px 15px;
+  border-radius: 8px;
+  z-index: 10;
+  transition: all 0.6s ease-in-out;
+}
+
+#timer.won {
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 15vmin;
+  background: none;
+}
+
+p {
+  height: 15vh;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(1.8rem, 6vh, 3.5rem);
+  padding-top: 3.5vh;
+  transition: all 0.6s ease-in-out;
+}
+
+/* Removed specific colors from spans */
+.green, .yellow {
+  color: black;
+}
+
+p.won {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12vmin;
+  height: auto;
+  z-index: 100;
+}
+
+#reset-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: black;
+  font-family: "Kranky", serif;
+  z-index: 101;
+}
+
+#reset-btn.won {
+  display: block;
+  position: fixed;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 6vmin;
+}
+
+#reset-btn:hover { 
+  text-decoration: underline; 
+  cursor: url('click.cur'), pointer !important;
+}
+
+.card-line {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 1.5vmin;
+  width: 100vw;
+  height: 85vh;
+  justify-content: center;
+  align-content: center;
+}
+
+.container {
+  width: min(15vw, 24vh); 
+  aspect-ratio: 1 / 1;
+  perspective: 1000px;
+  transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+}
+
+.container:hover, .container *:hover {
+  cursor: url('click.cur'), pointer !important;
+}
+
+@media (max-width: 800px), (orientation: portrait) {
+  .card-line { grid-template-columns: repeat(3, auto); }
+  .container { width: min(28vw, 12vh); }
+}
+
+.container.is-hidden {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.container.is-flipped .card { transform: rotateY(180deg); }
+
+.front, .back {
+  height: 100%;
+  width: 100%;
+  box-shadow: none;
+  position: absolute;
+  backface-visibility: hidden;
+  border-radius: 0;
+}
+
+.front {
+  background: url('images/cover.png') no-repeat center center;
+  background-size: cover;
+  border: none;
+}
+
+.back { transform: rotateY(180deg); }
+
+.kermit-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
